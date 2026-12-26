@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mr Gos">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="Mr Gos — La mia musica, i miei ricordi. Lettore musicale personalizzabile.">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-180.png">
+<title>Mr Gos — La stanza della musica</title>
+<!-- Mr Gos Apple: application and personal archive work locally after first online installation. -->
+<style>
+:root{--oro:#d8b66c;--oro-chiaro:#f5dfa0;--nero:#090909;--pannello:#12110f;--testo:#eee5d1;--secondario:#a99c82;--linea:#70572e}
+*{box-sizing:border-box}body{margin:0;padding:24px;min-height:100vh;color:var(--testo);background:radial-gradient(ellipse at top,#30271a 0%,#12110f 45%,#050505 100%);font-family:Georgia,"Times New Roman",serif}
+.page{width:100%;max-width:1240px;margin:0 auto}.outer-frame{padding:15px;border:2px solid var(--oro);border-radius:10px;background:linear-gradient(145deg,#191712,#050505 65%,#17130b);box-shadow:0 12px 40px #0009}.inner-frame{padding:clamp(18px,3vw,42px);border:1px solid #9d7c3d;border-radius:5px;background:#090909a8}
+header{text-align:center;margin:0 0 28px;position:relative;padding-top:46px}h1{font-size:clamp(2rem,4vw,3.3rem);font-weight:normal;letter-spacing:.04em;color:var(--oro-chiaro);margin:0 0 8px;text-shadow:0 2px 12px #000}header p{color:var(--secondario);margin:0;font-style:italic}
+.main-layout{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.35fr);gap:clamp(24px,4vw,56px);align-items:start}
+.photo-column{display:flex;flex-direction:column;gap:24px}.photo-frame{position:relative;min-height:270px;aspect-ratio:3/4;border:2px solid var(--oro);padding:9px;background:linear-gradient(145deg,#282115,#050505 70%);box-shadow:0 8px 20px #0008;display:flex;align-items:center;justify-content:center;overflow:hidden}.photo-frame input{display:none}.photo-frame img{display:none;width:100%;height:100%;position:absolute;inset:0;object-fit:cover}.photo-frame.has-photo img{display:block}.photo-frame.has-photo .photo-prompt{display:none}.photo-prompt{text-align:center;padding:18px;color:var(--secondario);line-height:1.6}.photo-prompt .symbol{font-size:2.5rem;color:var(--oro);display:block;margin-bottom:12px}.photo-prompt strong{display:block;color:var(--oro-chiaro);font-weight:normal;font-size:1.1rem}.photo-prompt small{display:block;margin-top:8px}.photo-action{position:absolute;bottom:10px;left:10px;right:10px;z-index:2;text-align:center}.photo-action label{display:inline-block;background:#090909e8;border:1px solid var(--oro);border-radius:4px;padding:8px 12px;color:var(--oro-chiaro);font-size:.9rem;cursor:pointer}.photo-frame.has-photo .photo-action label{display:none}.photo-frame.has-photo img{cursor:pointer}.photo-frame.has-photo img:focus-visible{outline:3px solid var(--oro-chiaro);outline-offset:-3px}
+.right-column{min-width:0}.panel{border:1px solid var(--linea);border-radius:7px;background:linear-gradient(145deg,#171510,#090909);padding:18px;margin-bottom:22px;box-shadow:0 5px 16px #0005}.panel h2{font-size:1.3rem;font-weight:normal;color:var(--oro-chiaro);margin:0 0 14px;padding-bottom:9px;border-bottom:1px solid #5b4727}.radio-current{text-align:center;margin:8px 0 14px}.radio-current strong{display:block;color:var(--oro-chiaro);font-size:1.12rem;font-weight:normal}.radio-current span{display:block;color:var(--secondario);font-size:.82rem;margin-top:5px;min-height:1em}.station-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;width:100%}.station{min-width:0;min-height:68px;padding:7px 3px;border:1px solid #70572e;border-radius:4px;background:linear-gradient(#171717,#050505);color:#f5dfa0;font:700 9px Arial,sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;box-shadow:inset 0 1px #ffffff12}.station img{width:31px;height:31px;object-fit:contain;border-radius:50%;background:#fff;border:1px solid #b38b3e;padding:2px}.station span{overflow-wrap:anywhere;text-align:center;line-height:1.15}.station:hover,.station.active{border-color:#f5dfa0;background:linear-gradient(#302515,#100d08);color:#fff0bd;box-shadow:0 0 0 1px #d7b86c66}.radio-display{display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,36%);gap:10px;align-items:center;margin:9px 0;padding:12px;min-height:86px;border:2px solid #303b43;border-radius:3px;color:#bcecff;background:linear-gradient(180deg,#071522,#0b2c43 55%,#06131e);box-shadow:inset 0 0 17px #000}.radio-display small{color:#65bce9;font-size:9px;letter-spacing:2px;display:block;margin-bottom:6px}.radio-display strong{font:700 clamp(15px,2.2vw,22px) Arial,sans-serif;overflow-wrap:anywhere;color:#bcecff}.radio-display .state{color:#73c8f2;font:9px Arial,sans-serif;letter-spacing:1px;margin-top:5px}.radio-equalizer{display:grid;grid-template-columns:repeat(33,minmax(0,1fr));align-items:end;gap:3px;height:57px;min-width:0;padding:4px 2px 0;overflow:hidden;border-bottom:1px solid #24506a}.radio-equalizer span{display:block;min-width:0;height:4px;background:#777;border-radius:2px 2px 0 0;opacity:.38}.radio-equalizer span:nth-child(-n+11){background:var(--eq1,#36d13b);box-shadow:0 0 4px var(--eq1,#36d13b)}.radio-equalizer span:nth-child(n+12):nth-child(-n+22){background:var(--eq2,#fff);box-shadow:0 0 4px var(--eq2,#fff)}.radio-equalizer span:nth-child(n+23){background:var(--eq3,#ed2929);box-shadow:0 0 4px var(--eq3,#ed2929)}.playing .radio-equalizer span{opacity:1;animation:bars 1.25s ease-in-out infinite alternate}.radio-equalizer span:nth-child(3n){animation-delay:-.2s}.radio-equalizer span:nth-child(4n){animation-delay:-.35s}@keyframes bars{0%{height:8%}23%{height:57%}51%{height:24%}76%{height:91%}100%{height:39%}}.controls{display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}.controls label{color:var(--secondario);font-size:.9rem}.controls input[type=range]{flex:1;min-width:90px;accent-color:var(--oro)}button,.button{font-family:inherit}.stop-button,.add-button{padding:8px 12px;background:#17130c;border:1px solid var(--oro);border-radius:4px;color:var(--oro-chiaro);cursor:pointer}.custom-form{display:grid;grid-template-columns:1fr;gap:8px;margin-top:14px}.custom-form input{width:100%;min-width:0;padding:10px;border:1px solid #5d4a2c;border-radius:4px;background:#080808;color:var(--testo);font:inherit}.custom-form input::placeholder{color:#91846c}.custom-list{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin-top:10px;min-width:0}.custom-row{display:flex;flex-direction:column;gap:4px;align-items:stretch;min-width:0}.custom-row .station{width:100%;min-width:0;flex:none;text-align:center;overflow-wrap:anywhere}.custom-row .remove-button{width:100%;min-width:0;padding:4px 2px;font-size:10px;overflow-wrap:anywhere}.remove-button{padding:8px 10px;border:1px solid #5d4a2c;border-radius:4px;background:#111;color:#cbbd9e;cursor:pointer}.note{font-size:.83rem;line-height:1.5;color:var(--secondario);margin:12px 0 0}.music-categories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}.music-category{min-width:0;border:1px solid #69532d;border-radius:4px;padding:8px 5px;background:#0b0b0b;color:var(--oro-chiaro);cursor:pointer;text-align:center}.music-category.active,.music-category:hover{background:#352a16;border-color:var(--oro-chiaro)}.music-category img{display:block;width:min(100%,150px);aspect-ratio:1;object-fit:contain;margin:0 auto 6px}.music-category p{font-size:12px;margin:0}.all-songs-wrap{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0}.all-songs-button{padding:8px 12px;border:1px solid var(--oro);border-radius:4px;background:#17130c;color:var(--oro-chiaro);cursor:pointer}.all-songs-button.active{background:#352a16}.player{border:1px solid #69532d;border-radius:5px;padding:14px;background:#080e13;margin:14px 0}.now-label{font-size:10px;letter-spacing:2px;color:#65bce9}.now-title{margin:7px 0 12px;color:#c5efff;overflow-wrap:anywhere}.player audio{width:100%;display:block}.playlist-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 10px;color:var(--oro-chiaro)}#song-list{list-style:none;padding:0;margin:0;display:grid;gap:7px}#song-list[hidden]{display:none!important}#song-list li{display:flex;gap:7px;align-items:stretch;min-width:0}.song-button{flex:1;min-width:0;display:flex;gap:9px;align-items:center;text-align:left;padding:10px;border:1px solid #332b1d;border-radius:4px;color:var(--testo);background:#100f0c;cursor:pointer}.song-button.active,.song-button:hover{border-color:var(--oro);background:#282114}.song-number{color:var(--oro);min-width:22px;text-align:center}.song-title{flex:1;min-width:0;overflow-wrap:anywhere;font-size:13px}.play-symbol{color:var(--oro)}.add-song{padding:8px 9px;border:1px solid #6e562d;border-radius:4px;color:var(--oro-chiaro);background:#1a1710;cursor:pointer}.status-line{font-size:12px;line-height:1.5;color:var(--secondario);margin-top:10px}.queue-tools{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.queue-tools input,.queue-tools select{flex:1 1 130px;min-width:0;padding:9px;border:1px solid #5d4a2c;border-radius:4px;background:#080808;color:var(--testo)}.queue-tools button{padding:8px 10px;border:1px solid var(--oro);border-radius:4px;background:#17130c;color:var(--oro-chiaro);cursor:pointer}#my-playlist{padding-left:22px;display:grid;gap:6px}#my-playlist li{padding:8px;border:1px solid #332b1d;background:#100f0c;overflow-wrap:anywhere}#my-playlist li.active{border-color:var(--oro-chiaro);background:#352a16;box-shadow:inset 0 0 0 1px #d8b66c66}#my-playlist li.active .queue-play{color:var(--oro-chiaro)!important;font-weight:bold}#my-playlist li.active .queue-play:before{content:'♫ ';color:var(--oro-chiaro)}.small-note{font-size:12px;color:var(--secondario);line-height:1.5}.song-categories{display:flex;flex-wrap:wrap;gap:8px;padding:7px 10px 10px;font:12px Arial,sans-serif;color:var(--secondario)}.song-categories label{display:inline-flex;align-items:center;gap:4px}.song-categories input{accent-color:var(--oro)}#song-list.organizing li{display:block;border:1px solid #6e562d;border-radius:5px;padding:5px}#song-list.organizing li> .song-button{width:calc(100% - 44px);display:inline-flex}#song-list.organizing li>.add-song{vertical-align:middle}.footer{text-align:center;color:#80745e;font-size:.8rem;margin-top:24px}
+@media(max-width:720px){.custom-list{grid-template-columns:repeat(4,minmax(0,1fr))}body{padding:10px}.outer-frame{padding:8px}.inner-frame{padding:16px}.main-layout{grid-template-columns:1fr;gap:24px}.photo-column{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.photo-frame{min-height:0;aspect-ratio:3/4;padding:5px}.photo-prompt{padding:8px;font-size:.85rem}.photo-prompt .symbol{font-size:1.8rem}.photo-prompt strong{font-size:.95rem}.photo-action{bottom:6px;left:4px;right:4px}.photo-action label{padding:7px 5px;font-size:.78rem}.panel{padding:13px}.station-grid{grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}.station{font-size:8px;padding:5px 1px;min-height:58px}.station img{width:25px;height:25px}.radio-display{grid-template-columns:minmax(0,1fr)}.radio-equalizer{height:38px;gap:2px}.music-categories{gap:5px}.music-category p{font-size:10px}}
+
+/* SOS trasferito dal vecchio lettore: pulsante compatto e pannello completo */
+/* SOS compatto: solo smartphone, in alto sotto il sottotitolo */
+.sos-mobile-launch {
+  display:none;
+  width:104px;
+  min-height:48px;
+  margin:12px auto 16px;
+  align-items:center;
+  justify-content:center;
+  border:2px solid var(--oro);
+  border-radius:5px;
+  color:#fff;
+  background:linear-gradient(145deg,#f01818,#c90000 58%,#8f0000);
+  box-shadow:inset 0 0 0 1px #ff777744, 0 3px 10px #0009;
+  font:900 25px/1 Arial,sans-serif;
+  letter-spacing:2px;
+  cursor:pointer;
+}
+.sos-mobile-launch:hover { background:linear-gradient(145deg,#ff2929,#d90000 58%,#a60000); }
+.sos-mobile-launch:focus-visible,.sos-modal button:focus-visible,.sos-modal input:focus-visible { outline:3px solid #f5dfa0; outline-offset:3px; }
+@media (max-width:600px) {
+  .sos-mobile-launch { display:flex; }
+  .sos-card { padding:16px; }
+}
+.sos-modal[hidden] { display:none !important; }
+.sos-modal { position:fixed; inset:0; z-index:9999; display:flex; align-items:center; justify-content:center; padding:16px; background:#000b; font-family:Arial,sans-serif; }
+.sos-card { width:min(100%,480px); max-height:90vh; overflow:auto; padding:20px; border:2px solid #d8b66c; border-radius:12px; color:#f5f0e6; background:#15130f; box-shadow:0 15px 50px #000b; }
+.sos-card h2 { margin:0 0 8px; color:#f5dfa0; font-size:25px; }
+.sos-intro { margin:0 0 16px; color:#c8bdab; font-size:13px; line-height:1.5; }
+.sos-contact { margin:12px 0; padding:12px; border:1px solid #554326; border-radius:8px; background:#0d0c0a; }
+.sos-contact label { display:block; margin-bottom:6px; color:#e9d6a8; font-size:13px; }
+.sos-contact input { width:100%; padding:10px; border:1px solid #6e562d; border-radius:5px; color:#fff; background:#201c15; font-size:16px; }
+.sos-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:9px; }
+.sos-actions button,.sos-footer button { flex:1 1 130px; padding:10px; border:1px solid #8d713b; border-radius:6px; color:#f5dfa0; background:#292113; font-weight:bold; cursor:pointer; }
+.sos-actions .sos-call { color:#fff; border-color:#287b45; background:#176b36; }
+.sos-footer { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+.sos-footer .sos-emergency { color:#fff; border-color:#f3a0a0; background:#a30f0f; }
+.sos-footer .sos-close { color:#eee; border-color:#666; background:#333; }
+.sos-note { margin:14px 0 0; color:#b9ae9b; font-size:11px; line-height:1.5; }
+@media (max-width:600px) {
+ .sos-launch { top:8px; right:8px; padding:8px 10px; font-size:12px; }
+ .sos-card { padding:16px; }
+}
+
+
+.top-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;gap:12px;width:100%;max-width:none;margin:18px 0 10px}
+.top-action{display:flex;align-items:center;justify-content:center;gap:10px;min-width:0;min-height:70px;padding:8px 10px;border:2px solid var(--oro);border-radius:8px;text-decoration:none;font:700 16px Arial,sans-serif;box-shadow:0 4px 12px #0008;cursor:pointer}
+.sos-mobile-launch{display:none;width:auto;min-height:70px;margin:0;font-size:25px}
+.feature-placeholder{min-height:70px;height:112px;border:2px solid var(--oro);border-radius:8px;background:#080808;box-shadow:0 4px 12px #0008;overflow:hidden}.feature-placeholder img{display:block;width:100%;height:100%;padding:8px;object-fit:contain;object-position:center}
+.audiobook-launch{color:#fff3c9;background:linear-gradient(145deg,#241a0c,#080808);border-color:#d8b66c}
+.audiobook-launch svg{width:42px;height:42px;flex:0 0 42px;filter:drop-shadow(0 2px 3px #0008)}
+.audiobook-launch span{line-height:1.15;text-align:left}
+.personalize-toggle{position:absolute;top:0;left:0;display:block;margin:0;padding:8px 11px;border:1px solid #70572e;border-radius:6px;background:#17130c;color:var(--oro-chiaro);font-size:23px;line-height:1;cursor:pointer;box-shadow:0 3px 10px #0008}
+.personalize-panel{max-width:560px;margin:12px auto 0;padding:14px;border:1px solid #70572e;border-radius:6px;background:#11100d;text-align:left}
+.personalize-panel[hidden]{display:none!important}.personalize-panel label{display:block;margin:8px 0 4px;color:var(--oro-chiaro);font:13px Arial,sans-serif}
+.personalize-panel input{width:100%;padding:10px;border:1px solid #5d4a2c;border-radius:4px;background:#080808;color:var(--testo);font:16px Arial,sans-serif}
+.personalize-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.personalize-actions button{padding:9px 12px;border:1px solid var(--oro);border-radius:4px;background:#211a0d;color:var(--oro-chiaro);cursor:pointer}
+@media(max-width:600px){.top-actions{display:flex;gap:9px;max-width:560px;margin:18px auto 10px}.top-action{flex:1;min-height:62px;padding:7px 8px;font-size:14px}.sos-mobile-launch{display:flex;min-height:62px;width:auto;margin:0;font-size:23px}.feature-placeholder{display:none}.audiobook-launch svg{width:40px;height:40px;flex-basis:40px}.audiobook-launch span{font-size:13px}}
+
+
+.settings-page{margin:18px 0 26px;padding:clamp(16px,3vw,30px);border:2px solid var(--oro);border-radius:8px;background:linear-gradient(145deg,#191712,#070707);box-shadow:0 8px 25px #0008}
+.settings-page[hidden]{display:none!important}.settings-page h2{color:var(--oro-chiaro);font-size:1.35rem;font-weight:normal;border-bottom:1px solid #5b4727;padding-bottom:8px;margin:12px 0}
+.settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.settings-grid label{display:flex;flex-direction:column;gap:5px;color:var(--oro-chiaro);font:13px Arial,sans-serif;min-width:0}.settings-grid input,.settings-grid select{width:100%;min-width:0;padding:10px;border:1px solid #5d4a2c;border-radius:4px;background:#080808;color:var(--testo);font:15px Arial,sans-serif}.settings-grid input[type=color]{height:44px;padding:4px;cursor:pointer}.settings-extra-actions{margin-top:10px}.settings-actions{display:flex;gap:8px;align-items:end;flex-wrap:wrap}.settings-actions button{min-height:38px}.settings-divider{height:1px;background:#5b4727;margin:24px 0}.settings-stations{display:grid;gap:7px;margin:12px 0}.settings-station-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 10px;border:1px solid #4d3d24;border-radius:4px;background:#0a0a0a;color:var(--testo);overflow-wrap:anywhere}.settings-station-row span{min-width:0;overflow-wrap:anywhere}.settings-page .custom-form{max-width:620px}.settings-page .custom-form button{min-height:40px}
+.category-icon-settings{margin-top:12px}.icon-upload-field{display:flex;flex-direction:column;gap:7px;min-width:0;color:var(--oro-chiaro);font:13px Arial,sans-serif}.custom-file-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.custom-file-pick{padding:8px 11px;border:1px solid var(--oro);border-radius:4px;background:#211a0d;color:var(--oro-chiaro);font:13px Arial,sans-serif;cursor:pointer}.custom-file-name{font-size:12px;color:#d4c6a5;overflow-wrap:anywhere}.category-icon-preview{display:block;width:100px;height:100px;object-fit:contain;background:#0b0b0b;border:1px solid #5d4a2c;border-radius:5px;padding:5px;margin-top:5px}.category-icon-settings input[type=file]{font-size:12px}.category-icon-preview[hidden]{display:none!important}
+@media(max-width:600px){.settings-grid{grid-template-columns:1fr}.settings-page{padding:14px}.settings-station-row{align-items:flex-start}}
+
+
+.audiobook-panel{margin:12px 0;padding:13px;border:1px solid #69532d;border-radius:5px;background:#100e0a}.audiobook-panel[hidden],.audiobook-panel form[hidden]{display:none!important}.audiobook-panel h3{margin:0 0 8px;color:var(--oro-chiaro);font-weight:normal}.audiobook-panel .queue-tools input{flex:1 1 190px}.audiobook-panel .queue-tools a{display:inline-flex;align-items:center;text-decoration:none}.audiobook-list{list-style:none;padding:0;margin:10px 0;display:grid;gap:7px}.audiobook-list li{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px;border:1px solid #332b1d;border-radius:4px;background:#080808}.audiobook-list .audiobook-name{flex:1;min-width:120px;overflow-wrap:anywhere;color:var(--testo)}.audiobook-list button{padding:7px 9px;border:1px solid var(--oro);border-radius:4px;background:#17130c;color:var(--oro-chiaro);cursor:pointer}.audiobook-list li.active{border-color:var(--oro-chiaro);background:#282114}
+
+
+.pwa-update-button{position:absolute;top:0;right:0;padding:8px 11px;border:1px solid #70572e;border-radius:6px;background:#17130c;color:var(--oro-chiaro);font-size:13px;cursor:pointer;box-shadow:0 3px 10px #0008}
+.pwa-update-button:disabled{opacity:.65;cursor:wait}
+.pwa-update-status{position:absolute;top:42px;right:0;max-width:min(330px,80vw);font:12px Arial,sans-serif;color:var(--secondario);text-align:right}
+@media(max-width:520px){.pwa-update-button{top:43px;right:0;font-size:11px;padding:7px}.pwa-update-status{top:80px}}
+.station-settings-info{display:flex;align-items:center;gap:8px;flex:1;min-width:0}.station-logo-preview{width:42px;height:42px;object-fit:contain;flex:0 0 42px}.station-settings-actions{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}.station-settings-actions input[hidden]{display:none!important}.settings-station-row{flex-wrap:wrap}#radio-logo-status:empty{display:none}
+
+/* Three personal photographs, fitted to the available height. */
+.photo-column{gap:14px;align-items:center;justify-content:space-between;min-width:0}
+.photo-frame{box-sizing:border-box;width:min(100%,320px);min-height:0;flex:0 0 auto;aspect-ratio:var(--photo-ratio,3/4);padding:0}
+#frame2,#frame3{--photo-ratio:1.7777778}
+.photo-frame img{object-fit:contain}
+.photo-prompt{padding:8px;line-height:1.25}
+.photo-prompt .symbol{font-size:1.5rem;margin-bottom:4px}
+.photo-prompt small{display:none}
+.photo-action{position:static;margin:4px 5px}
+.photo-action label{font-size:.82rem;padding:5px 8px}
+.photo-frame:not(.has-photo){flex-direction:column}
+.photo-frame.compact .photo-prompt{display:none}
+.photo-frame.has-photo .photo-action{display:none}
+.song-delete{padding:8px 10px;border:1px solid #6e562d;border-radius:4px;background:#1a1710;color:#e6b6a8;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.song-delete:hover,.song-delete:focus-visible{border-color:#e6b6a8;background:#482319}
+.song-delete svg{width:16px;height:16px;flex-shrink:0;pointer-events:none}
+#song-list.organizing li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:7px;align-items:stretch}
+#song-list.organizing li>.song-button{width:auto;display:flex}
+#song-list.organizing li>.song-categories{grid-column:1/-1}
+@media(max-width:720px){
+ .photo-column{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto;align-items:center;justify-items:center;gap:9px}
+ .photo-frame{width:100%;max-width:320px}
+ #frame1{grid-row:1/3;grid-column:1}
+ #frame2{grid-row:1;grid-column:2}
+ #frame3{grid-row:2;grid-column:2}
+ #frame2 .photo-prompt,#frame3 .photo-prompt{display:none}
+}
+
+
+/* Apple toolbar is in normal layout, so it cannot cover the personalised title. */
+body{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom));padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
+header{padding-top:0}
+.apple-toolbar{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:8px}
+.apple-toolbar .personalize-toggle,.apple-toolbar .pwa-update-button,.apple-toolbar .pwa-update-status{position:static;inset:auto}
+.apple-toolbar .personalize-toggle{min-width:44px;min-height:44px}
+.apple-update{display:flex;flex-direction:column;align-items:flex-end;min-width:0;gap:5px}
+.apple-toolbar .pwa-update-status{max-width:100%;overflow-wrap:anywhere}
+.apple-status{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin:6px 0 15px;text-align:left}
+.apple-status p{font:12px Arial,sans-serif;font-style:normal;color:var(--secondario);overflow-wrap:anywhere;flex:1}
+#backup-reminder{font:12px Arial,sans-serif;padding:7px;border:1px solid var(--linea);color:var(--oro-chiaro);border-radius:5px;background:#1f180d;cursor:pointer}
+#backup-reminder[hidden],#backup-ready[hidden]{display:none!important}
+#backup-ready{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px}
+#save-backup{display:inline-block;text-decoration:none}
+#backup-status,#archive-storage-status{overflow-wrap:anywhere}
+html:not(.apple-phone) #sos-open{display:none!important}
+html.apple-phone #sos-open{display:flex!important}
+html.apple-phone .top-actions{display:flex;gap:9px}
+html.apple-phone .feature-placeholder{display:none}
+html.apple-phone .main-layout{grid-template-columns:1fr;gap:24px}
+html.apple-phone .photo-column{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto;align-items:center;justify-items:center;gap:9px}
+html.apple-phone .photo-frame{width:100%;max-width:320px}
+html.apple-phone #frame1{grid-row:1/3;grid-column:1}
+html.apple-phone #frame2{grid-row:1;grid-column:2}
+html.apple-phone #frame3{grid-row:2;grid-column:2}
+@media(max-width:600px){.apple-toolbar .pwa-update-button{min-height:38px;font-size:12px}.inner-frame{padding:10px}.panel{padding:12px}.photo-frame .photo-action label{font-size:.72rem}.apple-status{margin-bottom:10px}}
+
+html.apple-touch .controls label[for="volume"],html.apple-touch #volume,html.apple-touch #volume-label{display:none!important}
+html.apple-touch #apple-volume-note{display:inline!important;font:12px Arial,sans-serif;color:var(--secondario)}
+</style>
+</head>
+<body>
+<div class="page"><div class="outer-frame"><div class="inner-frame">
+<header><div class="apple-toolbar"><button type="button" class="personalize-toggle" id="settings-toggle" aria-expanded="false" aria-controls="settings-page" aria-label="Settings" title="Settings">⚙</button><div class="apple-update"><button type="button" class="pwa-update-button" id="pwa-update-button">↻ Aggiorna programma</button><div class="pwa-update-status" id="pwa-update-status" role="status" aria-live="polite">Versione 0.1.13</div></div></div><div class="apple-status"><p id="offline-status" role="status">Preparazione archivio locale…</p><button type="button" id="backup-reminder" hidden>Backup da fare</button></div><h1 id="page-title">La stanza della musica</h1><p id="page-subtitle">Siediti, scegli, ascolta 🎵</p>
+<div class="top-actions">
+<button type="button" class="top-action sos-mobile-launch" id="sos-open" aria-haspopup="dialog" aria-controls="sos-modal" aria-label="Open SOS panel">SOS</button>
+<button type="button" class="top-action audiobook-launch" id="audiobooks-link" aria-label="Open audiobook player">
+<svg viewBox="0 0 64 64" role="img" aria-label="Colorful open book with sound waves" xmlns="http://www.w3.org/2000/svg"><path d="M5 15 Q18 10 31 19 L31 53 Q18 44 5 49Z" fill="#ffca45" stroke="#fff0ad" stroke-width="2"/><path d="M59 15 Q46 10 33 19 L33 53 Q46 44 59 49Z" fill="#ee4b5c" stroke="#ffd0a1" stroke-width="2"/><path d="M8 21 Q19 18 27 24 M8 29 Q19 26 27 32 M8 37 Q19 34 27 40" fill="none" stroke="#a44b22" stroke-width="2.5" stroke-linecap="round"/><path d="M37 24 Q46 18 56 21 M37 32 Q46 26 56 29 M37 40 Q46 34 56 37" fill="none" stroke="#8d2038" stroke-width="2.5" stroke-linecap="round"/><path d="M32 18V55" stroke="#f7e7b5" stroke-width="3"/><path d="M45 6q8 4 8 11 M49 2q12 5 12 16" fill="none" stroke="#55d9e8" stroke-width="3" stroke-linecap="round"/></svg>
+<span>Audiolibri</span></button>
+<div class="feature-placeholder" aria-label="Note musicali dorate"><img src="./riquadro-1.jpg" alt="Note musicali dorate"></div><div class="feature-placeholder" aria-label="Cuffie musicali nere e oro"><img src="./riquadro-2.jpg" alt="Cuffie musicali nere e oro"></div><div class="feature-placeholder" aria-label="Disco in vinile nero e oro"><img src="./riquadro-3.jpg" alt="Disco in vinile nero e oro"></div>
+</div>
+</header>
+<section class="settings-page" id="settings-page" hidden aria-label="All personal settings">
+  <h2 id="settings-heading">Impostazioni</h2>
+  <p class="note" id="settings-description">Personalizza il lettore. Le modifiche vengono salvate sul disco di questo dispositivo.</p>
+  <div class="settings-grid settings-extra">
+    <label id="language-label">Scegli la lingua<select id="app-language" class="settings-select"><option value="it" selected>Italiano</option><option value="en">English</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="es">Español</option><option value="zh">中文（简体）</option></select></label>
+    <label id="audiobooks-url-label">Indirizzo Audiolibri<input id="audiobooks-url" type="url" placeholder="https://…" value="https://audiolibri.org/"></label>
+    <label>Colore equalizzatore — sinistra<input type="color" id="eq-color-1" value="#36d13b"></label>
+    <label>Colore equalizzatore — centro<input type="color" id="eq-color-2" value="#ffffff"></label>
+    <label>Colore equalizzatore — destra<input type="color" id="eq-color-3" value="#ed2929"></label>
+  </div>
+  <div class="settings-divider"></div>
+  <h2 id="category-icons-heading">Personalizza le tre icone musicali</h2>
+  <p class="note" id="category-icons-description">Scegli un'immagine dal tuo dispositivo per ciascuna categoria. Le immagini restano salvate sul disco di questo dispositivo.</p>
+  <div class="settings-grid category-icon-settings">
+    <div class="icon-upload-field"><span class="icon-upload-label" id="icon-international-label">Image for the first category</span><div class="custom-file-row"><button type="button" class="custom-file-pick" data-file-target="icon-international-file">Browse</button><span class="custom-file-name" id="icon-international-file-name">No file selected</span></div><input type="file" id="icon-international-file" accept="image/*" hidden><img id="icon-international-preview" class="category-icon-preview" alt="International icon preview"></div>
+    <div class="icon-upload-field"><span class="icon-upload-label" id="icon-italian-label">Image for the second category</span><div class="custom-file-row"><button type="button" class="custom-file-pick" data-file-target="icon-italian-file">Browse</button><span class="custom-file-name" id="icon-italian-file-name">No file selected</span></div><input type="file" id="icon-italian-file" accept="image/*" hidden><img id="icon-italian-preview" class="category-icon-preview" alt="Italian icon preview"></div>
+    <div class="icon-upload-field"><span class="icon-upload-label" id="icon-classic-label">Image for the third category</span><div class="custom-file-row"><button type="button" class="custom-file-pick" data-file-target="icon-classic-file">Browse</button><span class="custom-file-name" id="icon-classic-file-name">No file selected</span></div><input type="file" id="icon-classic-file" accept="image/*" hidden><img id="icon-classic-preview" class="category-icon-preview" alt="Classics icon preview"></div>
+  </div>
+  <div class="settings-actions settings-extra-actions"><button type="button" class="remove-button" id="reset-category-icons">Ripristina icone originali</button></div>
+  <div class="settings-actions settings-extra-actions"><button type="button" class="add-button" id="save-extra-settings">Salva lingua, audiolibri e colori</button></div>
+  <div class="settings-divider"></div>
+  <h2 id="text-customization-heading">Personalizza le scritte</h2>
+  <form id="settings-text-form" class="settings-grid">
+    <label>Page title<input data-setting="title" maxlength="70" value="La stanza della musica"></label>
+    <label>Subtitle<input data-setting="subtitle" maxlength="120" value="Siediti, scegli, ascolta 🎵"></label>
+    <label>Radio section title<input data-setting="radioHeading" maxlength="60" value="LIVE RADIO"></label>
+    <label>Radio display label<input data-setting="radioDisplay" maxlength="60" value="INTERNET TUNER"></label>
+    <label>Music section title<input data-setting="musicHeading" maxlength="60" value="MUSIC PLAYER"></label>
+    <label>Now playing label<input data-setting="nowPlaying" maxlength="60" value="NOW PLAYING"></label>
+    <label>Song library title<input data-setting="songLibrary" maxlength="60" value="SONG LIBRARY"></label>
+    <label>Playlist title<input data-setting="playlistHeading" maxlength="60" value="MY PLAYLIST"></label>
+    <label>International category<input data-setting="international" maxlength="60" value="International"></label>
+    <label>Italian category<input data-setting="italian" maxlength="60" value="Italian"></label>
+    <label>Classics category<input data-setting="classic" maxlength="60" value="Classics 70s–90s"></label>
+    <label>Stop radio button<input data-setting="stop" maxlength="40" value="Stop"></label>
+    <label>Add station button<input data-setting="addStation" maxlength="50" value="Add my station"></label>
+    <label>Photo prompt<input data-setting="photoPrompt" maxlength="60" value="Your photograph"></label>
+    <label>Choose photo button<input data-setting="photoChoose" maxlength="50" value="Choose image"></label>
+    <label>Playlist create button<input data-setting="createPlaylist" maxlength="50" value="＋ Create playlist"></label>
+    <label>Playlist delete button<input data-setting="deletePlaylist" maxlength="50" value="Delete playlist"></label>
+    <div class="settings-actions"><button type="submit" class="add-button">Save text settings</button><button type="button" id="settings-reset" class="remove-button">Reset text</button></div>
+  </form>
+  <div class="settings-divider"></div>
+  <h2 id="radio-settings-heading">Le tue stazioni radio</h2>
+  <p class="note" id="radio-settings-description">Nella schermata principale compaiono solo le stazioni aggiunte qui. Puoi aggiungere o rimuovere radio da questa sezione.</p>
+  <div id="settings-stations" class="settings-stations"></div><p class="small-note" id="radio-logo-status" role="status" aria-live="polite"></p>
+  <form id="add-station-form" class="custom-form"><input id="station-name" maxlength="50" placeholder="Radio station name" required><input id="station-url" type="url" placeholder="Direct stream URL (https://…)" required><button class="add-button" type="submit">Add my station</button></form>
+  <p class="note">Use the direct audio-stream address, not the radio station's ordinary website link. Internet connection required.</p>
+<div class="settings-divider"></div>
+ <section id="backup-panel" aria-label="Backup e ripristino">
+  <h2 id="backup-heading">Backup e ripristino</h2>
+  <p class="note" id="backup-description">Salva una copia di musica, audiolibri, playlist, radio, foto, contatti SOS e impostazioni. Conserva il file nell’app File (o su un disco esterno). Il lettore non invia i dati a Internet.</p>
+  <p id="archive-storage-status" class="small-note" role="status"></p>
+  <div class="settings-actions apple-backup-actions">
+   <button type="button" class="add-button" id="prepare-backup">Prepara backup completo</button>
+   <button type="button" class="remove-button" id="restore-backup">Ripristina da backup</button>
+   <input type="file" id="restore-file" hidden>
+  </div>
+  <div id="backup-ready" hidden>
+   <a id="save-backup" class="add-button" download>Salva file di backup</a>
+   <button id="backup-confirm" type="button" class="remove-button" disabled>Ho salvato il file</button>
+  </div>
+  <p id="backup-status" class="small-note" role="status" aria-live="polite"></p>
+ </section>
+   <button type="button" class="remove-button" id="settings-close">Chiudi impostazioni</button>
+</section>
+<div class="main-layout">
+<aside class="photo-column" aria-label="Cornici fotografiche personali">
+<div class="photo-frame" id="frame1"><img alt="La tua fotografia 1"><div class="photo-prompt"><span class="symbol">▧</span><strong>La tua fotografia</strong><small>Questa cornice è personalizzabile</small></div><div class="photo-action"><label for="photo1">Scegli immagine</label><input id="photo1" type="file" accept="image/*"></div></div>
+<div class="photo-frame" id="frame2"><img alt="La tua fotografia 2"><div class="photo-prompt"><span class="symbol">▧</span><strong>La tua fotografia</strong><small>Questa cornice è personalizzabile</small></div><div class="photo-action"><label for="photo2">Scegli immagine</label><input id="photo2" type="file" accept="image/*"></div></div>
+<div class="photo-frame" id="frame3"><img alt="La tua fotografia 3"><div class="photo-prompt"><span class="symbol">▧</span><strong>La tua fotografia</strong><small>Questa cornice è personalizzabile</small></div><div class="photo-action"><label for="photo3">Scegli immagine</label><input id="photo3" type="file" accept="image/*"></div></div>
+</aside>
+<main class="right-column">
+<section class="panel"><h2>LIVE RADIO</h2><div class="radio-display" id="radio-display"><div><small>INTERNET TUNER</small><strong id="current-name">Choose a station</strong><div class="state" id="radio-state" role="status">READY TO PLAY</div></div><div class="radio-equalizer" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+<div class="station-grid" id="preset-stations"></div>
+<div id="custom-stations" class="custom-list"></div>
+<div class="controls"><label for="volume">Volume</label><input id="volume" type="range" min="0" max="100" value="70"><span id="volume-label">70%</span><span id="apple-volume-note" hidden>Volume: usa i tasti del dispositivo</span><button class="stop-button" id="stop-radio" type="button">Stop</button></div>
+<p class="note">Radio stations require an Internet connection. Add a station using its direct audio stream URL; ordinary webpage links may not work.</p>
+
+</section>
+<section class="panel"><h2>MUSIC PLAYER</h2>
+<div class="music-categories" aria-label="Filter songs by category">
+<button type="button" class="music-category" data-category="international"><img src="./riquadro-1.jpg" alt=""><p>International</p></button>
+<button type="button" class="music-category" data-category="italian"><img src="./riquadro-2.jpg" alt=""><p>Italian</p></button>
+<button type="button" class="music-category" data-category="classic"><img src="./riquadro-3.jpg" alt=""><p>Classics 70s–90s</p></button>
+</div>
+<div class="all-songs-wrap"><button type="button" id="show-all-songs" class="all-songs-button active" aria-expanded="true">Hide all songs</button><button type="button" id="organize-songs" class="all-songs-button">✎ Organize songs</button><button type="button" id="shuffle-songs" class="all-songs-button">🔀 Shuffle</button></div>
+<div class="player"><div class="now-label">NOW PLAYING</div><div class="now-title" id="song-now">Choose a song from the list</div><audio id="audio" controls preload="metadata">Your browser does not support audio playback.</audio><div class="queue-tools"><button type="button" id="add-local-music" disabled>＋ Aggiungi musica</button><input id="local-music-files" type="file" accept="audio/*,.mp3,.m4a,.ogg,.wav,.aac,.flac" multiple hidden></div><p class="small-note" id="local-folder-status">Collegamento all’archivio locale…</p><p class="small-note">I brani della cartella collegata sul PC vengono riletti alla riapertura se il browser mantiene l'autorizzazione. I file aggiunti senza collegare una cartella restano disponibili solo finché la pagina è aperta.</p></div>
+<div class="audiobook-panel" id="audiobook-panel" hidden>
+<h3 id="audiobook-panel-heading">Raccolta audiolibri</h3>
+<div class="queue-tools">
+  <button type="button" id="audiobook-choose-file" disabled>＋ Aggiungi audiolibro</button>
+  <input id="audiobook-local-files" type="file" accept="audio/*,.mp3,.m4a,.m4b,.ogg,.wav,.aac,.flac" multiple hidden>
+  <button type="button" id="audiobook-add-link" aria-expanded="false" aria-controls="audiobook-form">＋ Aggiungi link Internet</button>
+</div>
+<form id="audiobook-form" class="queue-tools" hidden>
+  <input id="audiobook-title" type="text" placeholder="Titolo dell’audiolibro" aria-label="Titolo dell’audiolibro" required maxlength="120">
+  <select id="audiobook-kind" aria-label="Tipo di collegamento"><option value="audio">Link diretto al file audio</option><option value="page">Pagina web (apri il sito)</option></select>
+  <input id="audiobook-audio-url" type="url" required placeholder="https://…" aria-label="Indirizzo Internet">
+  <button type="submit" id="audiobook-add">Salva link</button>
+  <button type="button" id="audiobook-cancel">Annulla</button>
+  <p class="small-note" id="audiobook-panel-help">Scegli un file audio diretto per ascoltarlo qui, oppure una pagina web da aprire nel browser.</p>
+</form>
+<ul id="audiobook-list" class="audiobook-list"></ul>
+<p class="small-note" id="audiobook-import-status" role="status" aria-live="polite"></p>
+<div class="queue-tools">
+  <button type="button" id="audiobook-prev">⏮ Audiolibro precedente</button>
+  <button type="button" id="audiobook-next">Audiolibro successivo ⏭</button>
+  <a id="audiobook-website" class="remove-button" href="https://audiolibri.org/" target="_blank" rel="noopener noreferrer">Apri il sito degli audiolibri ↗</a>
+</div>
+<p class="small-note" id="audiobook-storage-note">I file locali sono copiati nella cartella Audiolibri e funzionano offline. I collegamenti Internet richiedono una connessione.</p>
+</div>
+<div class="playlist-heading"><strong>SONG LIBRARY</strong><span id="song-count">Loading…</span></div><p id="organize-help" class="small-note" hidden>Choose categories under each song. Your selections are saved on disk and used to populate the three category icons.</p><ol id="song-list"></ol><div class="status-line" id="music-status" role="status">Caricamento archivio locale…</div>
+<hr style="border:0;border-top:1px solid #5b4727;margin:18px 0">
+<div class="playlist-heading"><strong>MY PLAYLIST</strong><span id="queue-count">0 brani</span></div>
+<div class="queue-tools"><input id="playlist-name" maxlength="60" placeholder="Nome della playlist"><button id="create-playlist" type="button">＋ Create playlist</button><select id="playlist-select" aria-label="Choose a playlist"></select><button id="delete-playlist" type="button">Delete playlist</button></div>
+<ol id="my-playlist"></ol><p id="queue-empty" class="small-note">Add songs using the ＋ button beside each track.</p>
+<p class="small-note">Playlist, categorie e impostazioni vengono salvate in Mr Gos/dati.json sul computer.</p></section>
+</main></div><div class="footer">Local preview version · separate from the current online site</div>
+</div></div></div>
+
+<div class="sos-modal" id="sos-modal" hidden>
+  <section class="sos-card" role="dialog" aria-modal="true" aria-labelledby="sos-title">
+    <h2 id="sos-title">SOS — Chiedi aiuto</h2>
+    <p class="sos-intro">Inserisci e salva i tuoi contatti personali. Per ogni contatto puoi chiamare oppure preparare un SMS con la tua posizione.</p>
+    <div id="sos-contacts">
+      <div class="sos-contact" data-contact="0">
+        <label for="sos-name-0">Contatto 1 — nome</label><input id="sos-name-0" class="sos-name" type="text" maxlength="50" placeholder="Es. Paola" autocomplete="name">
+        <label for="sos-phone-0" style="margin-top:8px">Numero di telefono</label><input id="sos-phone-0" class="sos-phone" type="tel" inputmode="tel" placeholder="+39…" autocomplete="tel">
+        <div class="sos-actions"><button type="button" class="sos-call">📞 Chiama</button><button type="button" class="sos-location">📍 Invia posizione</button></div>
+      </div>
+      <div class="sos-contact" data-contact="1">
+        <label for="sos-name-1">Contatto 2 — nome</label><input id="sos-name-1" class="sos-name" type="text" maxlength="50" placeholder="Es. Alessandro" autocomplete="name">
+        <label for="sos-phone-1" style="margin-top:8px">Numero di telefono</label><input id="sos-phone-1" class="sos-phone" type="tel" inputmode="tel" placeholder="+39…" autocomplete="tel">
+        <div class="sos-actions"><button type="button" class="sos-call">📞 Chiama</button><button type="button" class="sos-location">📍 Invia posizione</button></div>
+      </div>
+      <div class="sos-contact" data-contact="2">
+        <label for="sos-name-2">Contatto 3 — nome</label><input id="sos-name-2" class="sos-name" type="text" maxlength="50" placeholder="Es. Edoardo" autocomplete="name">
+        <label for="sos-phone-2" style="margin-top:8px">Numero di telefono</label><input id="sos-phone-2" class="sos-phone" type="tel" inputmode="tel" placeholder="+39…" autocomplete="tel">
+        <div class="sos-actions"><button type="button" class="sos-call">📞 Chiama</button><button type="button" class="sos-location">📍 Invia posizione</button></div>
+      </div>
+    </div>
+    <div class="sos-footer"><button type="button" id="sos-save">💾 Salva contatti</button><button type="button" id="sos-112" class="sos-emergency">📞 Chiama 112</button><button type="button" id="sos-close" class="sos-close">Chiudi</button></div>
+    <p class="sos-note">I contatti vengono salvati solo sul disco sul dispositivo. La posizione richiede il consenso e può funzionare solo tramite HTTPS. Il messaggio si apre già preparato: controllalo e premi Invia. Il sito non invia SMS automaticamente e non sostituisce i servizi di emergenza.</p>
+  </section>
+</div>
+
+
+
+
+<script src="./archive.js"></script>
+<script src="./player.js"></script>
+</body></html>

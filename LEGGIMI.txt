@@ -1,0 +1,83 @@
+MR GOS MUSIC PLAYER — APPLE 0.1.13
+Prima versione di prova per iPhone, iPad e Mac
+================================================
+
+1. PRIMA INSTALLAZIONE
+Questa versione è un'app web installabile (PWA), NON un APK o un'app .ipa.
+Per installarla e provarla, deve essere servita tramite HTTPS.
+Non basta aprire index.html con doppio clic o dall'app File.
+
+- Estrai lo ZIP sul computer.
+- Crea un repository GitHub separato per Apple, ad esempio "mr-gos-apple".
+  NON sostituire il lettore originale della Stanza della musica.
+- Carica nella radice di quel repository i file e la cartella icons
+  contenuti nella cartella estratta mr-gos-apple-0.1.13.
+- Attiva GitHub Pages per quel repository (branch principale, radice).
+- Attendi che GitHub mostri l'indirizzo HTTPS pubblicato.
+- Apri QUELL'INDIRIZZO da Safari sul tuo iPad o iPhone.
+- Dal menu Condividi scegli "Aggiungi alla schermata Home" (se presente,
+  attiva "Apri come app web") e conferma.
+- APRI MR GOS DALLA SUA ICONA, prima di importare musica o impostazioni.
+  Safari e l'app installata possono avere archivi separati.
+- Attendi la scritta "Pronto offline".
+  Solo dopo spegni il Wi-Fi per la prova senza Internet.
+- Su Mac, visita il medesimo indirizzo in un browser compatibile.
+  In Safari con funzionalità web app, usa l'opzione di aggiunta al Dock,
+  se disponibile. In altri browser usa l'opzione di installazione, se
+  offerta. I dati non si sincronizzano automaticamente tra dispositivi.
+
+2. PROVE CONSIGLIATE (PRIMA DI PUBBLICARE IL LINK SUL SITO)
+- Aggiungi un MP3 mediante Aggiungi musica; controlla Tutti i brani.
+- Creane una playlist, chiudi Mr Gos e riaprilo dalla sua icona.
+- Aggiungi un audiolibro audio tramite l'icona Audiolibri.
+- Aggiungi una foto e una stazione radio, oltre al logo personalizzato.
+- Spegni Internet, chiudi e riapri Mr Gos: i brani locali e le
+  personalizzazioni devono essere disponibili. Lo streaming radio e
+  gli audiolibri da link Internet richiedono invece una connessione.
+- Su iPhone compare SOS; su iPad/Mac non compare, anche in finestra stretta.
+  Le chiamate e la preparazione SMS dipendono dalle funzioni del telefono;
+  provare con i propri contatti, NON con il 112 per una semplice prova.
+- Il volume su iPhone/iPad si regola con i tasti fisici.
+- Prova il backup prima di importare un grande archivio.
+
+3. ARCHIVIO LOCALE E BACKUP
+I file audio sono copiati nella memoria locale dell'app web (IndexedDB),
+non vengono caricati su GitHub e non vengono cancellati dalle cartelle
+originali. L'archivio non è una cartella direttamente visibile nell'app
+File. Il sistema può limitare lo spazio disponibile o rimuovere i dati
+web: conservare sempre la musica originale e un backup esterno.
+
+Per salvare una copia completa:
+- Impostazioni (ingranaggio) > Backup e ripristino.
+- Premi "Prepara backup completo", aspetta la creazione del file.
+- Premi "Salva file di backup". Se Safari apre un'anteprima, usa
+  Condividi > Salva su File, quando disponibile.
+- Scegli una cartella sicura, anche iCloud Drive se desideri.
+- Verifica che il file .mrgos-backup sia davvero presente e premi
+  "Ho salvato il file". Il promemoria compare nuovamente dopo modifiche
+  o, alla riapertura, trascorsa una settimana.
+Il backup contiene audio, foto, radio, playlist, personalizzazioni e
+contatti SOS; conservalo privatamente. Non viene salvato in automatico
+all'esterno dell'app. Il browser può imporre limiti con raccolte grandi.
+
+Per ripristinare, apri Impostazioni > Ripristina da backup e scegli il
+file .mrgos-backup. Dopo conferma l'archivio attuale viene sostituito.
+Prima di ripristinare, salva una copia dei dati attuali. In caso di
+errore di scrittura il programma tenta il ripristino in una transazione
+unica, senza cancellare la raccolta precedente.
+
+4. AGGIORNAMENTI
+Usare sempre lo STESSO indirizzo HTTPS dell'app Apple e aggiornare
+insieme i file del pacchetto nella stessa posizione. Il pulsante
+Aggiorna programma verifica version.json e l'aggiornamento della cache.
+Tale procedura non modifica l'archivio personale. Non cambiare indirizzo
+o cancellare i dati web se si vuole mantenerlo. Fare prima il backup.
+
+5. STATO DELLA PROVA
+Questa è una versione di collaudo; non è un'app certificata dall'App Store.
+Verificati con prove simulate: archivio, copia esatta, duplicati,
+cancellazione, backup e ripristino atomico, radio e lingue, cache offline,
+controllo sintattico dei file. Il test su Safari/iPadOS/iOS/macOS reale
+resta da fare; in particolare importazione, riproduzione, conservazione
+dopo riavvio, salvataggio dei backup, e visualizzazione SOS su iPhone.
+Le versioni Linux, Windows e Android non sono state modificate.
