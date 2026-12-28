@@ -1,7 +1,7 @@
 (async function(){
 
 'use strict';
-const APP_VERSION='0.1.13';
+const APP_VERSION='0.1.14';
 // Read preferences before inserting any personalised UI.
 const applePhone=/iPhone|iPod/i.test(navigator.userAgent)||(/MacIntel/i.test(navigator.platform)&&navigator.maxTouchPoints>1&&Math.min(screen.width,screen.height)<600);
 document.documentElement.classList.toggle('apple-phone',applePhone);
@@ -720,52 +720,87 @@ $('app-language').addEventListener('change',applyAppleWords);applyAppleWords();
 
 document.addEventListener('click',()=>{if(archive&&!persisted)storageInfo(true);},{once:true});
 
-// The static release stays under its own GitHub Pages path. A service worker
-// stores only the app shell; personal audio and preferences are never cached remotely.
+// Stable Apple web app: upgrades are downloaded from the common repository.
+// The original scope, icon, IndexedDB and archive schema stay unchanged.
 const status=$('pwa-update-status'),button=$('pwa-update-button');
 status.textContent='Versione '+APP_VERSION+' · Apple';
 let registration=null;
 const swUrl=new URL('./service-worker.js',location.href);
+const updateText={
+ it:['Controllo aggiornamenti…','Il lettore è aggiornato','Nessun aggiornamento Apple pubblicato.','Disponibile la versione','Installarla adesso? I dati personali restano sul dispositivo.','Scaricamento e verifica…','Aggiornamento installato. Riavvio del lettore…','Attendi la fine dell’operazione in corso.','Aggiornamento pronto. Riapri Mr Gos quando hai terminato.','Controllo o installazione non riusciti:','Aggiornamento del servizio offline disponibile. Installarlo ora?'],
+ en:['Checking for updates…','The player is up to date','No Apple update has been published.','Version available:','Install now? Personal data stays on this device.','Downloading and verifying…','Update installed. Reloading…','Finish the current operation first.','Update ready. Reopen Mr Gos when finished.','Update failed:','Offline service update available. Install now?'],
+ fr:['Recherche de mises à jour…','Le lecteur est à jour','Aucune mise à jour Apple publiée.','Version disponible :','Installer maintenant ? Les données restent sur cet appareil.','Téléchargement et vérification…','Mise à jour installée. Redémarrage…','Terminez l’opération en cours.','Mise à jour prête. Rouvrez Mr Gos.','Échec de la mise à jour :','Mettre à jour le service hors ligne ?'],
+ de:['Suche nach Updates…','Der Player ist aktuell','Kein Apple-Update veröffentlicht.','Verfügbare Version:','Jetzt installieren? Persönliche Daten bleiben auf dem Gerät.','Download und Überprüfung…','Update installiert. Neustart…','Beende zuerst den laufenden Vorgang.','Update bereit. Öffne Mr Gos erneut.','Update fehlgeschlagen:','Offline-Dienst aktualisieren?'],
+ es:['Buscando actualizaciones…','El reproductor está actualizado','No hay actualización Apple publicada.','Versión disponible:','¿Instalar ahora? Los datos permanecen en este dispositivo.','Descargando y verificando…','Actualización instalada. Reiniciando…','Termina la operación actual.','Actualización lista. Abre Mr Gos otra vez.','Error de actualización:','¿Actualizar el servicio sin conexión?'],
+ zh:['正在检查更新…','播放器已是最新版本','尚未发布 Apple 更新。','可用版本：','立即安装？个人数据保留在设备上。','正在下载和验证…','更新已安装。正在重新启动…','请先完成当前操作。','更新已就绪。完成操作后重新打开 Mr Gos。','更新失败：','更新离线服务？']
+};
+const uw=()=>updateText[$('app-language')?.value]||updateText.it;
+const updateBusy=()=>backupBusy||importing||booksImporting||deleting||restoring;
 function controlled(){return navigator.serviceWorker?.controller?.scriptURL===swUrl.href;}
 async function bootOffline(){
  if(!('serviceWorker' in navigator)||!isSecureContext){status.textContent='Apri da Safari tramite HTTPS.';return;}
  try{
   registration=await navigator.serviceWorker.register('./service-worker.js',{scope:'./',updateViaCache:'none'});
-  function check(){offlineReady=controlled()&&!!registration.active;updateTopStatus();if(registration.waiting)status.textContent='Aggiornamento disponibile · versione '+APP_VERSION;}
+  function check(){offlineReady=controlled()&&!!registration.active;updateTopStatus();if(registration.waiting)status.textContent='Aggiornamento del servizio disponibile · '+APP_VERSION;}
   navigator.serviceWorker.addEventListener('controllerchange',check);
   registration.addEventListener('updatefound',()=>registration.installing?.addEventListener('statechange',check));
   check();navigator.serviceWorker.ready.then(check);
  }catch(err){status.textContent='Preparazione offline non riuscita: '+err.message;}
 }
-function waitForWorker(reg){
- if(reg.waiting)return Promise.resolve(reg.waiting);
- return new Promise(resolve=>{
-  let timer=setTimeout(()=>{cleanup();resolve(reg.waiting);},12000);
-  const onState=()=>{if(reg.waiting){cleanup();resolve(reg.waiting);}else if(reg.installing?.state==='redundant'){cleanup();resolve(null);}};
-  const onUpdate=()=>{reg.installing?.addEventListener('statechange',onState);};
-  function cleanup(){clearTimeout(timer);reg.removeEventListener('updatefound',onUpdate);reg.installing?.removeEventListener('statechange',onState);}
-  reg.addEventListener('updatefound',onUpdate);onUpdate();onState();
+function messageWorker(type,data={},timeout=30000){
+ return new Promise((resolve,reject)=>{
+  const worker=navigator.serviceWorker.controller;
+  if(!worker||!controlled()){reject(Error('Servizio offline non ancora pronto. Riapri Mr Gos.'));return;}
+  const channel=new MessageChannel();
+  const close=()=>{clearTimeout(timer);channel.port1.close();};
+  const timer=setTimeout(()=>{close();reject(Error('Risposta non ricevuta. Riprova.'));},timeout);
+  channel.port1.onmessage=e=>{close();if(e.data?.ok)resolve(e.data);else reject(Error(e.data?.error||'Risposta non valida.'));};
+  channel.port1.onmessageerror=()=>{close();reject(Error('Risposta non leggibile.'));};
+  try{worker.postMessage({type,...data},[channel.port2]);}catch(err){close();reject(err);}
  });
 }
+async function reloadSafely(t){
+ if(updateBusy()){status.textContent=t[8];return;}
+ await flushPreferences();
+ if(updateBusy()||storageFailure||unsaved.size){status.textContent=t[8];return;}
+ status.textContent=t[6];location.reload();
+}
 button.addEventListener('click',async()=>{
- if(backupBusy||importing||booksImporting||deleting){status.textContent='Attendi la fine dell’operazione in corso.';return;}
- button.disabled=true;status.textContent='Controllo aggiornamenti…';
+ const t=uw();
+ if(updateBusy()){status.textContent=t[7];return;}
+ button.disabled=true;status.textContent=t[0];
  try{
-  if(!registration)throw Error('Servizio aggiornamenti non ancora disponibile.');
+  if(!registration||!controlled())throw Error('Servizio offline non ancora disponibile. Riapri Mr Gos.');
   await flushPreferences();
-  const res=await fetch('./version.json?check='+Date.now(),{cache:'no-store'});
-  if(!res.ok)throw Error('Controllo versione non riuscito.');
-  const v=await res.json();
-  await registration.update();
-  let worker=registration.waiting;
-  if(!worker&&v.version!==APP_VERSION)worker=await waitForWorker(registration);
-  if(!worker){status.textContent=v.version===APP_VERSION?'Versione '+APP_VERSION+' aggiornata.':'Nuova versione '+v.version+' in preparazione. Riprova tra poco.';return;}
-  if(!confirm('È disponibile un aggiornamento di Mr Gos. Installarlo ora? Le tue raccolte e impostazioni non verranno modificate.')){status.textContent='Aggiornamento disponibile · versione '+APP_VERSION;return;}
-  status.textContent='Aggiornamento in corso…';
-  let timer=setTimeout(()=>{status.textContent='Riapri Mr Gos per completare l’aggiornamento.';},12000);
-  navigator.serviceWorker.addEventListener('controllerchange',()=>{clearTimeout(timer);location.reload();},{once:true});
-  worker.postMessage({type:'SKIP_WAITING'});
- }catch(err){status.textContent='Controllo non riuscito. Versione '+APP_VERSION+' · '+err.message;}
+  if(storageFailure||unsaved.size)throw Error('Salva le modifiche prima di aggiornare.');
+  // A new engine can still be published at the original address if needed.
+  // Normal release updates are entirely in the central repository.
+  if(registration.waiting){
+   if(!confirm(t[10]))return;
+   if(updateBusy()){status.textContent=t[7];return;}
+   const old=registration.waiting;
+   status.textContent=t[5];
+   const activated=new Promise(resolve=>{
+    const timer=setTimeout(()=>resolve(false),15000);
+    navigator.serviceWorker.addEventListener('controllerchange',()=>{clearTimeout(timer);resolve(true);},{once:true});
+   });
+   old.postMessage({type:'SKIP_WAITING'});
+   if(await activated)await reloadSafely(t);else status.textContent=t[8];
+   return;
+  }
+  const offer=await messageWorker('CHECK_RELEASE');
+  if(offer.current!==APP_VERSION){await reloadSafely(t);return;}
+  if(!offer.registered){status.textContent=t[2];return;}
+  if(!offer.available){status.textContent=t[1]+' ('+APP_VERSION+').';return;}
+  const notice=t[3]+' '+offer.version;
+  status.textContent=notice;
+  if(!confirm(notice+'\n\n'+offer.notes+'\n\n'+t[4]))return;
+  if(updateBusy()){status.textContent=t[7];return;}
+  audio.pause();
+  status.textContent=t[5];
+  await messageWorker('APPLY_RELEASE',{version:offer.version},120000);
+  await reloadSafely(t);
+ }catch(err){status.textContent=t[9]+' '+err.message;}
  finally{button.disabled=false;}
 });
 bootOffline();
